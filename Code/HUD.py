@@ -26,3 +26,14 @@ class hud:
 
     def update(self,text):
         self.text = self.font.render(text.rjust(6, "0"), True, white)
+
+class Score:
+    def __init__(self):
+        self.number = 0 
+        self.hud = hud("0")
+
+    def update(self):
+        self.hud.update(self.number)
+
+    def __add__(self, other:int):
+        self.number += other
