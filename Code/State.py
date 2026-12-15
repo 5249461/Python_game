@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import Callable
 import pygame
 import Code.hud.HUD as HUD
 import Code.Entity as entity
@@ -11,6 +12,11 @@ class State(ABC):
     def process(self,screen: pygame.Surface, dt: float):
         pass
 
+class StateHandler:
+    
+    @staticmethod
+    def change_state(state: State):
+        StateHandler.state = state
 
 class Game(State):
     def __init__(self):
@@ -18,7 +24,7 @@ class Game(State):
         self.enemy_handler = entity.EnemyHandler()
         self.score = HUD.Score()
 
-    def process(self, screen, dt):
+    def process(self, screen, dt, ):
 
         # poll for events
         # pygame.QUIT event means the user clicked X to close your window
@@ -48,15 +54,14 @@ class Game(State):
         self.score.update()
 
 
-
 def click():
-    print("clicked")
+    StateHandler.change_state(Game())
 
 class Start(State):
-    def __init__(self):
-        self.buttons = [shape.Rect(300,100,click)]
+    def __init__(self,):
+        self.buttons = [shape.Rect(300,100, click)]
 
-    def process(self, screen: pygame.Surface, dt: float):
+    def process(self, screen: pygame.Surface, dt: float, ):
         mouse = pygame.mouse.get_pos()
         mouse_clicked = False
 
@@ -75,8 +80,13 @@ class Start(State):
             if button.in_bounds(mouse):
                 button.colour = Colour.BLUE
                 if mouse_clicked:
-                    button.on_click()
+                    button.updateCallable()
             else:
                 button.colour = Colour.WHITE
             button.draw(screen)
         pygame.display.flip()
+
+
+    
+    
+        
